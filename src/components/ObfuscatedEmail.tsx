@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { site } from "@/content/site";
+import type { GlobalContent } from "@/lib/cms";
 import s from "./ObfuscatedEmail.module.css";
 
 const reverse = (value: string) => [...value].reverse().join("");
@@ -20,20 +20,22 @@ const reverse = (value: string) => [...value].reverse().join("");
  * no JavaScript, so the accessible path to Debbie is never dependent on this.
  */
 export default function ObfuscatedEmail({
+  contact,
   className,
 }: {
+  contact: Pick<GlobalContent["site"], "emailUser" | "emailDomain">;
   className?: string;
 }) {
   const [address, setAddress] = useState<string | null>(null);
 
   useEffect(() => {
-    setAddress(`${site.emailUser}@${site.emailDomain}`);
-  }, []);
+    setAddress(`${contact.emailUser}@${contact.emailDomain}`);
+  }, [contact.emailDomain, contact.emailUser]);
 
   if (!address) {
     return (
       <span className={`${s.reversed} ${className ?? ""}`}>
-        {reverse(`${site.emailUser}@${site.emailDomain}`)}
+        {reverse(`${contact.emailUser}@${contact.emailDomain}`)}
       </span>
     );
   }

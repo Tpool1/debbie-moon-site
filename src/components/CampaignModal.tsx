@@ -1,8 +1,7 @@
 "use client";
 
-import { campaignGalleryMeta, campaignPieces } from "@/content/campaign";
 import Modal from "./Modal";
-import WorkGallery from "./WorkGallery";
+import WorkGallery, { type GalleryMeta, type GalleryPiece } from "./WorkGallery";
 
 /**
  * The Bad Molecules campaign used to occupy a section of the home page. It now
@@ -10,9 +9,13 @@ import WorkGallery from "./WorkGallery";
  */
 export default function CampaignModal({
   label,
+  meta,
+  pieces,
   className = "",
 }: {
   label: string;
+  meta: GalleryMeta;
+  pieces: readonly GalleryPiece[];
   className?: string;
 }) {
   return (
@@ -21,7 +24,7 @@ export default function CampaignModal({
       title="Bad Molecules campaign"
       className={className}
     >
-      <WorkGallery meta={campaignGalleryMeta} pieces={campaignPieces} />
+      <WorkGallery meta={meta} pieces={pieces} />
     </Modal>
   );
 }

@@ -2,6 +2,7 @@
 
 import Modal from "./Modal";
 import WebsiteGallery from "./WebsiteGallery";
+import type { ComponentProps } from "react";
 
 /**
  * The website launches, opening from their Work I've Led card on About. The
@@ -10,9 +11,13 @@ import WebsiteGallery from "./WebsiteGallery";
  */
 export default function WebsiteModal({
   label,
+  meta,
+  projects,
   className = "",
 }: {
   label: string;
+  meta: ComponentProps<typeof WebsiteGallery>["meta"];
+  projects: ComponentProps<typeof WebsiteGallery>["projects"];
   className?: string;
 }) {
   return (
@@ -21,7 +26,7 @@ export default function WebsiteModal({
       title="Website strategy and launches"
       className={className}
     >
-      <WebsiteGallery />
+      <WebsiteGallery meta={meta} projects={projects} />
     </Modal>
   );
 }

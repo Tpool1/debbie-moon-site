@@ -1,7 +1,7 @@
 "use client";
 
 import WorkGallery from "./WorkGallery";
-import { brandMeta, brandPieces } from "@/content/brand";
+import type { GalleryMeta, GalleryPiece } from "./WorkGallery";
 import Modal from "./Modal";
 
 /**
@@ -10,14 +10,18 @@ import Modal from "./Modal";
  */
 export default function BrandModal({
   label,
+  meta,
+  pieces,
   className = "",
 }: {
   label: string;
+  meta: GalleryMeta;
+  pieces: readonly GalleryPiece[];
   className?: string;
 }) {
   return (
     <Modal label={label} title="NobleAI brand system" className={className}>
-      <WorkGallery meta={brandMeta} pieces={brandPieces} />
+      <WorkGallery meta={meta} pieces={pieces} />
     </Modal>
   );
 }

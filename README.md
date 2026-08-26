@@ -27,9 +27,63 @@ exactly as it will be served:
 npx serve out
 ```
 
-## Editing copy
+## Content management
 
-**All text lives in `src/content/` — no prose is hardcoded in components.**
+The site has a small, structured **Sanity CMS** for Debbie. It only exposes
+copy, links, accessible image descriptions, lists, cards, and SEO text — no
+layout, CSS, arbitrary HTML, or route controls.
+
+The public website remains a fully static export. During `npm run build`, the
+site reads the latest **published** content from Sanity. If Sanity has not been
+configured yet, or is temporarily unavailable, it uses the existing versioned
+content in `src/content/` so a deploy is never blocked.
+
+### Initial CMS setup
+
+1. Create a Sanity project and its `production` dataset with public read access.
+   Only published website content is readable; Sanity roles still keep all
+   write access private.
+2. Copy `.env.example` to `.env.local`, then add the project ID and dataset.
+3. The standalone Studio lives alongside this app at
+   `../studio-debbie-moon-portfolio`. Start it with `npm run dev` from that
+   folder. Invite Debbie as an **Editor** and
+   keep a developer as the only **Administrator**. The Studio uses Sanity's
+   authentication; it is not part of the public site.
+4. Seed the current content and media once from the Studio folder, using the
+   logged-in Sanity account:
+
+   ```bash
+   npx sanity exec migrations/seed.ts --with-user-token
+   ```
+
+   The command stops if a document already exists. Use `-- --replace` only when
+   intentionally overwriting all four CMS documents. Review each document in
+   Studio, then publish it.
+5. The Studio is deployed at
+   [debbie-moon-portfolio.sanity.studio](https://debbie-moon-portfolio.sanity.studio/).
+6. The public site is deployed by GitHub Pages. A content publish is included
+   in the next GitHub Pages build. The workflow also accepts a
+   `repository_dispatch` event named `sanity-publish`; connect a Sanity webhook
+   to GitHub's repository-dispatch API if immediate rebuilds are needed. This
+   requires a GitHub token that can dispatch workflows, so it is intentionally
+   not committed to this repo.
+
+The dataset's write access must remain private. The public site uses only the
+Sanity project ID and dataset name because public, published website copy is
+already emitted into the generated HTML.
+
+### Editorial guardrails
+
+- Do not edit the document IDs, route destinations, or fixed item counts.
+- Use the image field and supply a specific, useful alt description for every
+  content image. Decorative layout assets remain code-owned in `public/`.
+- Review the published public page after any portfolio-media replacement before
+  sharing it.
+
+## Local source-content fallback
+
+Until all four CMS documents have been populated and published, these files are
+the checked-in fallback used by local development and deployment:
 
 | File | Contains |
 |---|---|

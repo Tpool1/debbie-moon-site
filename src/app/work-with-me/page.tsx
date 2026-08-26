@@ -1,14 +1,6 @@
 import type { Metadata } from "next";
-import { site } from "@/content/site";
-import {
-  workHero,
-  engagementIntro,
-  engagements,
-  capabilities,
-  howItWorks,
-  workQuote,
-  workCta,
-} from "@/content/workWithMe";
+import { site as fallbackSite } from "@/content/site";
+import { getGlobals, getWorkWithMeContent } from "@/lib/cms";
 import EmailButton from "@/components/EmailButton";
 import s from "./work.module.css";
 
@@ -19,7 +11,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/work-with-me/" },
 };
 
-export default function WorkWithMePage() {
+export default async function WorkWithMePage() {
+  const [{ site }, { workHero, engagementIntro, engagements, capabilities, howItWorks, workQuote, workCta }] =
+    await Promise.all([getGlobals(), getWorkWithMeContent()]);
   return (
     <>
       {/* ---------- Hero ---------- */}
@@ -145,6 +139,7 @@ export default function WorkWithMePage() {
             ))}
             <div className={s.ctaActions}>
               <EmailButton
+                contact={site}
                 label={workCta.buttonLabel}
                 subject="Let's start a conversation"
               />

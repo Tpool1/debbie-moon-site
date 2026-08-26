@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Inter_Tight } from "next/font/google";
-import { site, expertise } from "@/content/site";
+import { getGlobals } from "@/lib/cms";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import "./globals.css";
@@ -19,52 +19,37 @@ const interTight = Inter_Tight({
   variable: "--font-inter-tight",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: {
-    default: `${site.name} — ${site.role}`,
-    template: `%s — ${site.name}`,
-  },
-  description: site.metaDescription,
-  alternates: { canonical: "/" },
-  icons: {
-    icon: [{ url: "/icon.png", type: "image/png" }],
-    shortcut: "/icon.png",
-  },
-  openGraph: {
-    type: "website",
-    siteName: `${site.name} — ${site.role}`,
-    title: `${site.name} — ${site.role}`,
+export async function generateMetadata(): Promise<Metadata> {
+  const { site } = await getGlobals();
+  return {
+    metadataBase: new URL(site.url),
+    title: { default: `${site.name} — ${site.role}`, template: `%s — ${site.name}` },
     description: site.metaDescription,
-    url: site.url,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: site.tagline }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: `${site.name} — ${site.role}`,
-    description: site.metaDescription,
-    images: ["/og.png"],
-  },
-};
+    alternates: { canonical: "/" },
+    icons: { icon: [{ url: "/icon.png", type: "image/png" }], shortcut: "/icon.png" },
+    openGraph: { type: "website", siteName: `${site.name} — ${site.role}`, title: `${site.name} — ${site.role}`, description: site.metaDescription, url: site.url, images: [{ url: "/og.png", width: 1200, height: 630, alt: site.tagline }] },
+    twitter: { card: "summary_large_image", title: `${site.name} — ${site.role}`, description: site.metaDescription, images: ["/og.png"] },
+  };
+}
 
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  jobTitle: site.jobTitle,
-  description: site.metaDescription,
-  url: site.url,
-  sameAs: [site.linkedin],
-  image: `${site.url}/images/headshot.jpg`,
-  alumniOf: { "@type": "CollegeOrUniversity", name: site.alumniOf },
-  knowsAbout: [...expertise],
-};
-
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const globals = await getGlobals();
+  const personSchema = {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    name: globals.site.name,
+    jobTitle: globals.site.jobTitle,
+    description: globals.site.metaDescription,
+    url: globals.site.url,
+    sameAs: [globals.site.linkedin],
+    image: `${globals.site.url}/images/headshot.jpg`,
+    alumniOf: { "@type": "CollegeOrUniversity", name: globals.site.alumniOf },
+    knowsAbout: [...globals.expertise],
+  };
   return (
     <html lang="en" className={`${inter.variable} ${interTight.variable}`}>
       <body>
@@ -76,9 +61,9 @@ export default function RootLayout({
         <a className="skip-link" href="#main">
           Skip to content
         </a>
-        <SiteHeader />
+        <SiteHeader site={globals.site} nav={globals.nav} cta={globals.cta} />
         <main id="main">{children}</main>
-        <SiteFooter />
+        <SiteFooter site={globals.site} nav={globals.nav} footerBlurb={globals.footerBlurb} footerLegal={globals.footerLegal} />
       </body>
     </html>
   );

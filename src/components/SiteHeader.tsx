@@ -3,10 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { nav, site, cta } from "@/content/site";
+import type { GlobalContent } from "@/lib/cms";
 import s from "./SiteHeader.module.css";
 
-export default function SiteHeader() {
+export default function SiteHeader({
+  site,
+  nav,
+  cta,
+}: Pick<GlobalContent, "site" | "nav" | "cta">) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);

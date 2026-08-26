@@ -1,28 +1,22 @@
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
-import { site } from "@/content/site";
-import {
-  hero,
-  credibility,
-  challenges,
-  proof,
-  partnership,
-  waysToWork,
-  homeQuote,
-} from "@/content/home";
+import { site as fallbackSite } from "@/content/site";
+import { getGlobals, getHomeContent } from "@/lib/cms";
 import ChallengeList from "@/components/ChallengeList";
 import PullQuote from "@/components/PullQuote";
 import ClosingCTA from "@/components/ClosingCTA";
 import s from "./home.module.css";
 
 export const metadata: Metadata = {
-  title: `${site.name} — ${site.role}`,
-  description: site.metaDescription,
+  title: `${fallbackSite.name} — ${fallbackSite.role}`,
+  description: fallbackSite.metaDescription,
   alternates: { canonical: "/" },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [{ site, cta }, { hero, credibility, challenges, proof, partnership, waysToWork, homeQuote }] =
+    await Promise.all([getGlobals(), getHomeContent()]);
   return (
     <>
       {/* ---------- Hero ---------- */}
@@ -182,7 +176,7 @@ export default function HomePage() {
       {/* ---------- Closing CTA ---------- */}
       <section className="section section--tint fabric">
         <div className="wrap">
-          <ClosingCTA />
+          <ClosingCTA site={site} cta={cta} />
         </div>
       </section>
     </>

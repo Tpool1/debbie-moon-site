@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { site } from "@/content/site";
+import type { GlobalContent } from "@/lib/cms";
 
 /**
  * A primary button that opens a new email to Debbie.
@@ -14,10 +14,12 @@ import { site } from "@/content/site";
  * anchor.
  */
 export default function EmailButton({
+  contact,
   label,
   subject,
   className = "btn btn--primary",
 }: {
+  contact: Pick<GlobalContent["site"], "emailUser" | "emailDomain" | "linkedin">;
   label: string;
   subject?: string;
   className?: string;
@@ -25,16 +27,16 @@ export default function EmailButton({
   const [mailto, setMailto] = useState<string | null>(null);
 
   useEffect(() => {
-    const address = `${site.emailUser}@${site.emailDomain}`;
+    const address = `${contact.emailUser}@${contact.emailDomain}`;
     const query = subject ? `?subject=${encodeURIComponent(subject)}` : "";
     setMailto(`mailto:${address}${query}`);
-  }, [subject]);
+  }, [contact.emailDomain, contact.emailUser, subject]);
 
   if (!mailto) {
     return (
       <a
         className={className}
-        href={site.linkedin}
+        href={contact.linkedin}
         target="_blank"
         rel="noopener noreferrer"
       >

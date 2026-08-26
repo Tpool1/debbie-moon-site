@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/content/site";
-import { aboutHero, story, selectedWork, letsTalk } from "@/content/about";
+import { getAboutContent, getGlobals } from "@/lib/cms";
 import EmailButton from "@/components/EmailButton";
 import ObfuscatedEmail from "@/components/ObfuscatedEmail";
 import CampaignModal from "@/components/CampaignModal";
@@ -15,7 +14,23 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about/" },
 };
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const [{ site }, { aboutHero, story, selectedWork, letsTalk, campaign, brand, website }] =
+    await Promise.all([getGlobals(), getAboutContent()]);
+  const campaignGalleryMeta = {
+    ...campaign.meta,
+    summary: [campaign.meta.summary],
+  };
+  const campaignPieces = campaign.slides.map((slide) => ({
+    slug: slide.slug,
+    title: slide.molecule,
+    note: `${slide.sector} · ${slide.headline}`,
+    alt: `${campaign.meta.title} campaign piece. Headline: ${slide.headline} ${slide.subhead}`,
+    image: slide.image,
+    width: 2000,
+    height: 1250,
+    span: "stacked" as const,
+  }));
   return (
     <>
       {/* ---------- Hero ---------- */}
@@ -94,17 +109,26 @@ export default function AboutPage() {
                     {modal === "campaign" && (
                       <CampaignModal
                         label={item.hrefLabel}
+                        meta={campaignGalleryMeta}
+                        pieces={campaignPieces}
                         className={s.workLink}
                       />
                     )}
 
                     {modal === "brand" && (
-                      <BrandModal label={item.hrefLabel} className={s.workLink} />
+                      <BrandModal
+                        label={item.hrefLabel}
+                        meta={brand.meta}
+                        pieces={brand.pieces}
+                        className={s.workLink}
+                      />
                     )}
 
                     {modal === "website" && (
                       <WebsiteModal
                         label={item.hrefLabel}
+                        meta={website.meta}
+                        projects={website.projects}
                         className={s.workLink}
                       />
                     )}
@@ -125,11 +149,12 @@ export default function AboutPage() {
 
             <div className={s.talkActions}>
               <EmailButton
+                contact={site}
                 label={letsTalk.buttonLabel}
                 subject="Let's start a conversation"
               />
               <p className={s.talkEmail}>
-                Or email <ObfuscatedEmail />
+                Or email <ObfuscatedEmail contact={site} />
               </p>
             </div>
 

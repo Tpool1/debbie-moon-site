@@ -1,9 +1,14 @@
 import Link from "next/link";
-import { nav, site } from "@/content/site";
+import type { GlobalContent } from "@/lib/cms";
 import ObfuscatedEmail from "./ObfuscatedEmail";
 import s from "./SiteFooter.module.css";
 
-export default function SiteFooter() {
+export default function SiteFooter({
+  site,
+  nav,
+  footerBlurb,
+  footerLegal,
+}: Pick<GlobalContent, "site" | "nav" | "footerBlurb" | "footerLegal">) {
   return (
     <footer className={s.footer}>
       <div className="wrap">
@@ -11,8 +16,7 @@ export default function SiteFooter() {
           <div>
             <p className={s.brand}>{site.name}</p>
             <p className={s.blurb}>
-              Marketing leadership for B2B SaaS and AI platform companies.
-              Fractional, full-time, or advisory.
+              {footerBlurb}
             </p>
           </div>
 
@@ -40,7 +44,7 @@ export default function SiteFooter() {
                 </a>
               </li>
               <li>
-                <ObfuscatedEmail />
+                <ObfuscatedEmail contact={site} />
               </li>
               <li>
                 <a href={site.resumePath} download>
@@ -56,8 +60,7 @@ export default function SiteFooter() {
             &copy; {new Date().getFullYear()} {site.name}. All rights reserved.
           </span>
           <span>
-            Campaign and website work shown belongs to the companies it was
-            created for.
+            {footerLegal}
           </span>
         </div>
       </div>

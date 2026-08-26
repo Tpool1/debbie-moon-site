@@ -1,7 +1,22 @@
-import { websiteMeta, websiteProjects } from "@/content/website";
 import s from "./WebsiteGallery.module.css";
 
-export default function WebsiteGallery() {
+export default function WebsiteGallery({
+  meta: websiteMeta,
+  projects: websiteProjects,
+}: {
+  meta: {
+    eyebrow: string;
+    title: string;
+    summary: readonly string[];
+    role: string;
+  };
+  projects: readonly {
+    slug: string;
+    title: string;
+    description: string;
+    images: readonly { label?: string; alt: string; src: string; width: number; height: number }[];
+  }[];
+}) {
   return (
     <>
       <div className={s.head}>

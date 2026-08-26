@@ -1,12 +1,16 @@
-import { site, cta } from "@/content/site";
+import type { GlobalContent } from "@/lib/cms";
 import ObfuscatedEmail from "./ObfuscatedEmail";
 import s from "./ClosingCTA.module.css";
 
 export default function ClosingCTA({
+  site,
+  cta,
   headline = cta.headline,
   body = cta.body,
   showResume = false,
 }: {
+  site: GlobalContent["site"];
+  cta: GlobalContent["cta"];
   headline?: string;
   body?: string;
   showResume?: boolean;
@@ -26,7 +30,7 @@ export default function ClosingCTA({
           {cta.buttonLabel}
         </a>
         <p className={s.secondary}>
-          or email <ObfuscatedEmail />
+          or email <ObfuscatedEmail contact={site} />
         </p>
       </div>
 
