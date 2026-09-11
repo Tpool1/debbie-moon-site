@@ -41,8 +41,8 @@ export default function SiteHeader({
           <img
             src="/images/debbie-moon-marketing.svg"
             alt={`${site.name} Marketing`}
-            width={279}
-            height={203}
+            width={1200}
+            height={168}
           />
         </Link>
 
@@ -91,8 +91,8 @@ export default function SiteHeader({
             <img
               src="/images/debbie-moon-marketing.svg"
               alt={`${site.name} Marketing`}
-              width={279}
-              height={203}
+              width={1200}
+              height={168}
             />
           </Link>
           <button

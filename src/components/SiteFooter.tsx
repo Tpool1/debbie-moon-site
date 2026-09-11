@@ -18,8 +18,8 @@ export default function SiteFooter({
               <img
                 src="/images/debbie-moon-marketing.svg"
                 alt=""
-                width={279}
-                height={203}
+                width={1200}
+                height={168}
               />
             </Link>
             <p className={s.blurb}>

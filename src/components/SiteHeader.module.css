@@ -29,7 +29,7 @@
 .brand {
   text-decoration: none;
   display: block;
-  width: 6.75rem;
+  width: clamp(11.75rem, 25vw, 22.5rem);
   flex: 0 0 auto;
 }
 
@@ -138,7 +138,7 @@
 }
 
 .dialogHead .brand {
-  width: 6.25rem;
+  width: min(15rem, calc(100% - 3.25rem));
 }
 
 .close {
@@ -180,5 +180,13 @@
   }
   .menuButton {
     display: inline-flex;
+  }
+}
+
+/* Match the hero's desktop inset so the brand mark and its opening headline
+   share a deliberate left edge. */
+@media (min-width: 1200px) {
+  .header .inner {
+    padding-inline: clamp(3rem, 4vw, 5rem);
   }
 }
