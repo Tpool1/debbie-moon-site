@@ -12,12 +12,14 @@
 }
 
 .brand {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.028em;
-  color: var(--ink);
+  display: block;
+  width: clamp(7rem, 10vw, 8rem);
   margin-bottom: 0.5rem;
+}
+
+.brand img {
+  width: 100%;
+  height: auto;
 }
 
 .blurb {

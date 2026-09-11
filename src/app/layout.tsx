@@ -26,7 +26,10 @@ export async function generateMetadata(): Promise<Metadata> {
     title: { default: `${site.name} — ${site.role}`, template: `%s — ${site.name}` },
     description: site.metaDescription,
     alternates: { canonical: "/" },
-    icons: { icon: [{ url: "/icon.png", type: "image/png" }], shortcut: "/icon.png" },
+    icons: {
+      icon: [{ url: "/images/debbie-moon-marketing.svg", type: "image/svg+xml" }],
+      shortcut: "/images/debbie-moon-marketing.svg",
+    },
     openGraph: { type: "website", siteName: `${site.name} — ${site.role}`, title: `${site.name} — ${site.role}`, description: site.metaDescription, url: site.url, images: [{ url: "/og.png", width: 1200, height: 630, alt: site.tagline }] },
     twitter: { card: "summary_large_image", title: `${site.name} — ${site.role}`, description: site.metaDescription, images: ["/og.png"] },
   };

@@ -38,7 +38,12 @@ export default function SiteHeader({
     <header className={s.header} data-scrolled={scrolled}>
       <div className={`wrap ${s.inner}`}>
         <Link href="/" className={s.brand}>
-          {site.name}
+          <img
+            src="/images/debbie-moon-marketing.svg"
+            alt={`${site.name} Marketing`}
+            width={279}
+            height={203}
+          />
         </Link>
 
         <nav className={s.nav} aria-label="Primary">
@@ -82,7 +87,14 @@ export default function SiteHeader({
 
       <dialog ref={dialogRef} className={s.dialog} aria-label="Site menu">
         <div className={s.dialogHead}>
-          <span className={s.brand}>{site.name}</span>
+          <Link href="/" className={s.brand} onClick={closeMenu}>
+            <img
+              src="/images/debbie-moon-marketing.svg"
+              alt={`${site.name} Marketing`}
+              width={279}
+              height={203}
+            />
+          </Link>
           <button
             type="button"
             className={s.close}

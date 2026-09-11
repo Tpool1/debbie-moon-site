@@ -14,7 +14,14 @@ export default function SiteFooter({
       <div className="wrap">
         <div className={s.top}>
           <div>
-            <p className={s.brand}>{site.name}</p>
+            <Link href="/" className={s.brand} aria-label={`${site.name} Marketing home`}>
+              <img
+                src="/images/debbie-moon-marketing.svg"
+                alt=""
+                width={279}
+                height={203}
+              />
+            </Link>
             <p className={s.blurb}>
               {footerBlurb}
             </p>
